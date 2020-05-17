@@ -19,22 +19,29 @@ This theme supports:
 
 These are the basic parameters used by `hugo-coder` theme.
 
-| Configuration  | Type   | Required | Description                              | Example                         | 
-| -------------- | ------ | -------- | ---------------------------------------- | ------------------------------- |
-| author         | string | Yes      | Author name.                             | `"John Doe"`                    |
-| info           | string | Yes      | An headline, job title or similar.       | `"Full Stack Developer"`        |
-| description    | string | Yes      | Description of the site.                 | `"John Doe's personal website"` |
-| keywords       | string | Yes      | Site keywords.                           | `"blog,developer,personal"`     |
-| avatarurl      | string | No       | Photo of the author.                     | `"images/avatar.jpg"`           |
-| favicon_32     | string | No       | Custom path to a 32x32 favicon.          | `"/img/favicon-32x32.png"`      |
-| favicon_16     | string | No       | Custom path to a 16x16 favicon.          | `"/img/favicon-16x16.png"`      |
-| hidefooter     | bool   | No       | If active, hide the footer.              | `true` or `false`              |
-| footercontent  | string | No       | Extra text shown in the footer section.  | `"Hi, I'm a footer message!"`   |
-| hidecredits    | bool   | No       | If active, hide the footer credits.      | `true` or `false`               | 
-| hidecopyright  | bool   | No       | If active, hide the footer copyright.    | `true` or `false`               |
-| rtl            | bool   | No       | Enable the Right To Left mode.           | `true` or `false`               |
-| math           | bool   | No       | Enable MathJax Module and add JS into your site. :'( | `true` or `false`   |
-| custom_css     | list   | No       | Add extra CSS files to the website.      | `["css/extra-style.css"]`       |
+| Name            | Type   | Required | Description                                          | Example                                          |
+| --------------- | ------ | -------- | ---------------------------------------------------- | ------------------------------------------------ |
+| author          | string | Yes      | Author name.                                         | `"John Doe"`                                     |
+| info            | string | Yes      | An headline, job title or similar.                   | `"Full Stack Developer"`                         |
+| description     | string | Yes      | Description of the site.                             | `"John Doe's personal website"`                  |
+| keywords        | string | Yes      | Site keywords.                                       | `"blog,developer,personal"`                      |
+| avatarURL       | string | No       | Photo of the author.                                 | `"images/avatar.jpg"`                            |
+| gravatar        | string | No       | Gravatar photo of the author                         | `"john.doe@example.com"`                         |
+| favicon_32      | string | No       | Custom path to a 32x32 favicon.                      | `"/img/favicon-32x32.png"`                       |
+| favicon_16      | string | No       | Custom path to a 16x16 favicon.                      | `"/img/favicon-16x16.png"`                       |
+| hideFooter      | bool   | No       | If true, hide the footer.                            | `true` or `false`                                |
+| footerContent   | string | No       | Extra text shown in the footer section.              | `"Hi, I'm a footer message!"`                    |
+| hideCredits     | bool   | No       | If true, hide the footer credits.                    | `true` or `false`                                |
+| hideCopyright   | bool   | No       | If true, hide the footer copyright.                  | `true` or `false`                                |
+| since           | string | No       | Date shown in the footer before now year             | `"2020"`                                         |
+| maxSeeAlsoItems | number | No       | Series see also post count                           | `5`                                              |
+| commit          | string | No       | Show the last git commit in the footer               | `"https://github.com/luizdepra/hugo-coder/tree/"`|
+| rtl             | bool   | No       | Enable the Right To Left mode.                       | `true` or `false`                                |
+| math            | bool   | No       | Enable MathJax Module and add JS into your site.     | `true` or `false`                                |
+| colorScheme     | string | No       | Specify light/dark colorscheme                       | `"auto"` or `"light"` or `"dark"`                |
+| customCSS       | list   | No       | Add extra CSS files to the website.                  | `["css/extra-style.css"]`                        |
+| customSCSS      | list   | No       | Add extra SCSS files to the website.                 | `["scss/extra-style.scss"]`                      |
+| customJS        | list   | No       | Add extra JS files to the website.                   | `["js/extra-script.js"]`                         |
 
 ### Social Icons Configuration
 
