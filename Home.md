@@ -14,5 +14,3 @@
 ## Maintainers & Developers
 
 * [Contributing](Contributing)
-
-
