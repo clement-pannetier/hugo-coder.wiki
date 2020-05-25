@@ -37,7 +37,7 @@ Follow the steps [here](https://gohugo.io/templates/internal/#configure-google-a
 
 #### Fathom
 
-``` toml
+```toml
 [params.fathomAnalytics]
   siteID = "ABCDE"
   serverURL = "cdn.usefathom.com" # Replace if you use a custom domain
@@ -45,7 +45,7 @@ Follow the steps [here](https://gohugo.io/templates/internal/#configure-google-a
 
 ### Commenting Systems
 
-They are displayed within post pages but can be disabled with `disable_comments` front-matter.
+They are displayed within post pages but can be disabled with `disableComments` front-matter.
 
 #### Disqus
 
@@ -53,13 +53,16 @@ Follow the steps [here](https://gohugo.io/content-management/comments/#configure
 
 #### Commento
 
-``` toml
-commentoURL = "https://cdn.commento.io" # Replace if you use a custom domain
+```toml
+[params]
+  commentoURL = "https://cdn.commento.io" # Replace if you use a custom domain
 ```
+
+Official documentation: https://docs.commento.io/
 
 #### Utterances
 
-``` toml
+```toml
 [params.utteranc]
   repo = "" # https://utteranc.es/#heading-repository
   issueTerm = "" # https://utteranc.es/#heading-mapping
