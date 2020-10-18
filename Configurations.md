@@ -225,12 +225,11 @@ disqusShortname = "yourdiscussshortname"
 
 ## Front Matter
 
-Hugo documentation : https://gohugo.io/content-management/front-matter
+Hugo documentation: https://gohugo.io/content-management/front-matter
 
-This theme includes two content types:
+This theme includes one content type:
 
-* [Posts](#posts): useful to display blog posts
-* [Projects](#projects): useful to display projects
+* [Posts](#posts), useful to display blog posts
 
 ### Posts
 
