@@ -3,7 +3,9 @@
 * [About Hugo Configurations](#about-hugo-configurations)
   * [Analytics](#analytics)
     * [Google Analytics](#google-analytics)
-    * [Fathom](#fathom)
+    * [Fathom Analytics](#fathom-analytics)
+    * [Plausible Analytics](#plausible-analytics)
+    * [Goat Counter](#goat-counter)
   * [Commenting Systems](#commenting-systems)
     * [Disqus](#disqus)
     * [Commento](#commento)
@@ -14,7 +16,6 @@
 * [Complete Example](#complete-example)
 * [Front Matter](#front-matter)
   * [Posts](#posts)
-  * [Projects](#projects)
 
 ## About Hugo Configurations
 
@@ -22,7 +23,9 @@ This theme supports:
 
 * Analytics
   * [Google Analytics](https://developers.google.com/analytics)
-  * [Fathom](https://usefathom.com/)
+  * [Fathom Analytics](https://usefathom.com/)
+  * [Plausible Analytics](https://plausible.io/)
+  * [Goat Counter](https://www.goatcounter.com/)
 
 * Commenting systems
   * [Disqus](https://disqus.com/)
@@ -35,12 +38,27 @@ This theme supports:
 
 Follow the steps [here](https://gohugo.io/templates/internal/#configure-google-analytics).
 
-#### Fathom
+#### Fathom Analytics
 
 ```toml
 [params.fathomAnalytics]
   siteID = "ABCDE"
-  serverURL = "cdn.usefathom.com" # Replace if you use a custom domain
+  serverURL = "cdn.usefathom.com" # (optionnal) Replace if you use a custom domain
+```
+
+#### Plausible Analytics
+
+```toml
+[params.plausibleAnalytics]
+  domain = "example.com"
+  serverURL = "plausible.io" # (optionnal) Replace if you use a custom domain
+```
+
+#### Goat Counter
+
+```toml
+[params.goatCounter]
+  code = "code" # You will access your account at https://[code].goatcounter.com
 ```
 
 ### Commenting Systems
@@ -66,6 +84,7 @@ Official documentation: https://docs.commento.io/
 [params.utteranc]
   repo = "" # https://utteranc.es/#heading-repository
   issueTerm = "" # https://utteranc.es/#heading-mapping
+  label = "" # https://utteranc.es/#heading-issue-label
   theme = "" # https://utteranc.es/#heading-theme
 ```
 
@@ -73,30 +92,33 @@ Official documentation: https://docs.commento.io/
 
 These are the parameters used by `hugo-coder` theme.
 
-| Name            | Type   | Required | Description                                      | Default                    | Example                                          |
-| --------------- | ------ | -------- | ------------------------------------------------ | -------------------------- | ------------------------------------------------ | 
-| author          | string | Yes      | Author name.                                     |                            | `"John Doe"`                                     |
-| info            | string | Yes      | An headline, job title or similar.               |                            | `"Full Stack Developer"`                         | 
-| description     | string | Yes      | Description of the site.                         |                            | `"John Doe's personal website"`                  |
-| keywords        | string | Yes      | Site keywords.                                   |                            | `"blog,developer,personal"`                      |
-| avatarURL       | string | No       | Photo of the author.                             |                            | `"images/avatar.jpg"`                            | 
-| gravatar        | string | No       | Gravatar photo of the author                     |                            | `"john.doe@example.com"`                         | 
-| favicon_32      | string | No       | Custom path to a 32x32 favicon.                  | `"/img/favicon-32x32.png"` | `"/img/favicon-32x32.png"`                       |
-| favicon_16      | string | No       | Custom path to a 16x16 favicon.                  | `"/img/favicon-16x16.png"` | `"/img/favicon-16x16.png"`                       |
-| hideFooter      | bool   | No       | If true, hide the footer.                        | `false`                    | `true` or `false`                                |
-| footerContent   | string | No       | Extra text shown in the footer section.          |                            | `"Hi, I'm a footer message!"`                    |
-| hideCredits     | bool   | No       | If true, hide the footer credits.                | `false`                    | `true` or `false`                                |
-| hideCopyright   | bool   | No       | If true, hide the footer copyright.              | `false`                    | `true` or `false`                                |
-| since           | string | No       | Date shown in the footer before now year         |                            | `"2020"`                                         |
-| maxSeeAlsoItems | number | No       | Series see also post count                       | `5`                        | `10`                                             |
-| commit          | string | No       | Show the last git commit in the footer           |                            | `"https://github.com/luizdepra/hugo-coder/tree/"`|
-| rtl             | bool   | No       | Enable the Right To Left mode.                   | `false`                    | `true` or `false`                                |
-| math            | bool   | No       | Enable MathJax Module and add JS into your site. | `false`                    | `true` or `false`                                |
-| katex           | bool   | No       | Enable katex for all content types.              | `false`                    | `true` or `false`                                |
-| colorScheme     | string | No       | Specify light/dark colorscheme                   | `"light"`                  | `"auto"` or `"light"` or `"dark"`                |
-| customCSS       | list   | No       | Add extra CSS files to the website.              |                            | `["css/extra-style.css"]`                        |
-| customSCSS      | list   | No       | Add extra SCSS files to the website.             |                            | `["scss/extra-style.scss"]`                      |
-| customJS        | list   | No       | Add extra JS files to the website.               |                            | `["js/extra-script.js"]`                         |
+| Name                  | Type   | Required | Description                                      | Default                          | Example                                          |
+| --------------------- | ------ | -------- | ------------------------------------------------ | -------------------------------- | ------------------------------------------------ | 
+| author                | string | Yes      | Author name.                                     |                                  | `"John Doe"`                                     |
+| info                  | string | Yes      | An headline, job title or similar.               |                                  | `"Full Stack Developer"`                         | 
+| description           | string | Yes      | Description of the site.                         |                                  | `"John Doe's personal website"`                  |
+| keywords              | string | Yes      | Site keywords.                                   |                                  | `"blog,developer,personal"`                      |
+| avatarURL             | string | No       | Photo of the author.                             |                                  | `"images/avatar.jpg"`                            | 
+| gravatar              | string | No       | Gravatar photo of the author                     |                                  | `"john.doe@example.com"`                         | 
+| favicon_32            | string | No       | Custom path to a 32x32 favicon.                  | `"/img/favicon-32x32.png"`       | `"/img/favicon-32x32.png"`                       |
+| favicon_16            | string | No       | Custom path to a 16x16 favicon.                  | `"/img/favicon-16x16.png"`       | `"/img/favicon-16x16.png"`                       |
+| touchIcon             | string | No       | Custom path to a touch-icon                      | `"/images/apple-touch-icon.png"` | `"/images/apple-touch-icon.png"`                 |
+| hideFooter            | bool   | No       | If true, hides the footer.                       | `false`                          | `true` or `false`                                |
+| footerContent         | string | No       | Extra text shown in the footer section.          |                                  | `"Hi, I'm a footer message!"`                    |
+| hideCredits           | bool   | No       | If true, hides the footer credits.               | `false`                          | `true` or `false`                                |
+| hideCopyright         | bool   | No       | If true, hides the footer copyright.             | `false`                          | `true` or `false`                                |
+| since                 | string | No       | Date shown in the footer before now year         |                                  | `"2020"`                                         |
+| maxSeeAlsoItems       | number | No       | Series see also post count                       | `5`                              | `10`                                             |
+| commit                | string | No       | Show the last git commit in the footer           |                                  | `"https://github.com/luizdepra/hugo-coder/tree/"`|
+| rtl                   | bool   | No       | Enable the Right To Left mode.                   | `false`                          | `true` or `false`                                |
+| math                  | bool   | No       | Enable MathJax Module and add JS into your site. | `false`                          | `true` or `false`                                |
+| katex                 | bool   | No       | Enable katex for all content types.              | `false`                          | `true` or `false`                                |
+| colorScheme           | string | No       | Specify light/dark colorscheme                   | `"auto"`                         | `"auto"` or `"light"` or `"dark"`                |
+| hideColorSchemeToggle | bool   | No       | If true, hides the color sheme toggle            | `false`                          | `true` or `false`                                |
+| customCSS             | list   | No       | Add extra CSS files to the website.              | []                               | `["css/extra-style.css"]`                        |
+| customSCSS            | list   | No       | Add extra SCSS files to the website.             | []                               | `["scss/extra-style.scss"]`                      |
+| customJS              | list   | No       | Add extra JS files to the website.               | []                               | `["js/extra-script.js"]`                         |
+| enableTwemoji         | bool   | No       | Adds support for Twemoji                         | `false`                          | `true` or `false`
 
 ### Social Icons Configuration
 
@@ -134,7 +156,6 @@ languagecode = "en"
 defaultcontentlanguage = "en"
 
 paginate = 20
-canonifyurls = true
 
 pygmentsstyle = "bw"
 pygmentscodefences = true
@@ -148,24 +169,31 @@ disqusShortname = "yourdiscussshortname"
   description = "John Doe's personal website"
   keywords = "blog,developer,personal"
   avatarurl = "images/avatar.jpg"
+  #gravatar = "john.doe@example.com"
 
   favicon_32 = "/img/favicon-32x32.png"
   favicon_16 = "/img/favicon-16x16.png"
 
   footercontent = "Enter a text here."
+  hideFooter = false
+  hideCredits = false
+  hideCopyright = false
+  since = 2019
 
-  hidecredits = false
-  hidecopyright = false
+  enableTwemoji = true
 
-  rtl = false
+  colorsheme = "auto"
+  hidecolorschemetoggle = false
 
-  math = true
-  custom_css = ["css/custom.css"]
+  customCSS = ["css/custom.css"]
+  customSCSS = ["scss/custom.scss"]
+  customJS = ["js/custom.js"]
 
 [taxonomies]
   category = "categories"
   series = "series"
   tag = "tags"
+  author = "authors"
 
 # Social links
 [[params.social]]
@@ -213,26 +241,11 @@ These are the front matter variables used by `hugo-coder` theme.
 | tags             | list   | No       | Add tag(s) to this post.                           |         | `["Hugo", "Go"]`                                                              |
 | categories       | list   | No       | Add categorie(s) to this post.                     |         | `["Hugo", "Go"]`                                                              |
 | series           | list   | No       | Add series to this post (used by OpenGraph).       |         | `["Theme Demo"]`                                                              |
+| author           | list   | No       | Add author to this post.                           |         | `["John Doe"]`                                                                |
 | externalLink     | string | No       | Link to an external post.                          |         | `"https://github.com/luizdepra/hugo-coder/wiki"`                              |
 | featuredImage    | string | No       | Link/path to add an image below post metadata.     |         | `"https://github.com/luizdepra/hugo-coder/blob/master/images/screenshot.png"` |
 | math             | bool   | No       | If true, MathJax is enabled only for this post.    | `false` | `true` or `false`                                                             |
 | katex            | bool   | No       | If true, katex is enabled only for this post.      | `false` | `true` or `false`                                                             |
 | disableComments  | bool   | No       | If true, comments are disabled.                    | `false` | `true` or `false`                                                             |
 
-> "tags", "categories" and "series" are taxonomies defined in the `config.toml` file.
-
-### Projects
-
-These are the front matter variables used by `hugo-coder` theme.
-
-| Name             | Type   | Required | Description                                        | Default | Example                                                                       |
-| ---------------- | ------ | -------- | -------------------------------------------------- | ------- | ----------------------------------------------------------------------------- |
-| tags             | list   | No       | Add tag(s) to this project.                        |         | `["Hugo", "Go"]`                                                              |
-| categories       | list   | No       | Add categorie(s) to this project.                  |         | `["Hugo", "Go"]`                                                              |
-| series           | list   | No       | Add series to this project (used by OpenGraph).    |         | `["Theme Demo"]`                                                              |
-| coverImage       | string | No       | Link/path to add an image above project title.     |         | `"https://github.com/luizdepra/hugo-coder/blob/master/images/screenshot.png"` |
-| featuredImage    | string | No       | Link/path to add an image in projects listing.     |         | `"https://github.com/luizdepra/hugo-coder/blob/master/images/screenshot.png"` |
-| math             | bool   | No       | If true, MathJax is enabled only for this project. | `false` | `true` or `false`                                                             |
-| katex            | bool   | No       | If true, katex is enabled only for this project.   | `false` | `true` or `false`                                                             |
-
-> "tags", "categories" and "series" are taxonomies defined in the `config.toml` file.
+> "tags", "categories", "series" and "authors" are taxonomies defined in the `config.toml` file.
